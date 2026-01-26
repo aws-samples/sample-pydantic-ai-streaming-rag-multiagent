@@ -1,0 +1,230 @@
+# ============================================================================
+# Python
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============================================================================
+# Virtual Environment
+# ============================================================================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.virtualenv/
+
+# ============================================================================
+# CDK
+# ============================================================================
+cdk.out/
+cdk.context.json
+.cdk.staging/
+*.assets.json
+*.template.json
+
+# ============================================================================
+# IDE & Editors
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# ============================================================================
+# OS Files
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================================
+# Environment Variables & Secrets
+# ============================================================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# ============================================================================
+# AWS
+# ============================================================================
+.aws-sam/
+.aws/
+
+# Deployment outputs (environment-specific)
+.deployment_outputs.txt
+deployment_outputs.txt
+
+# ============================================================================
+# Testing
+# ============================================================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+coverage.xml
+*.cover
+.cache
+nosetests.xml
+test-results/
+junit.xml
+
+# ============================================================================
+# Logs
+# ============================================================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================================================
+# Docker
+# ============================================================================
+*.tar
+.dockerignore
+docker-compose.override.yml
+
+# ============================================================================
+# Node (for CDK)
+# ============================================================================
+node_modules/
+package-lock.json
+yarn.lock
+.npm
+.yarn-integrity
+
+# ============================================================================
+# Temporary Files
+# ============================================================================
+*.tmp
+*.bak
+*.swp
+.temp/
+tmp/
+temp/
+
+# ============================================================================
+# Documentation (generated)
+# ============================================================================
+site/
+_build/
+.doctrees/
+
+# Ignore docs folder for now (except images)
+!docs/images/
+
+# ============================================================================
+# Jupyter Notebooks
+# ============================================================================
+.ipynb_checkpoints
+*.ipynb
+
+# ============================================================================
+# Database
+# ============================================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================================
+# Compiled Source
+# ============================================================================
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# ============================================================================
+# Archives
+# ============================================================================
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Lambda layers (built artifacts)
+pydantic-ai-layer.zip
+lambda-layer/
+
+# ============================================================================
+# Project Specific
+# ============================================================================
+# Keep test fixtures but ignore any generated test outputs
+tests/output/
+tests/temp/
+
+# Ignore any local configuration overrides
+local_config.py
+config.local.json
+
+# Ignore any downloaded models or large files
+models/
+*.model
+*.pkl
+*.h5
+*.pb
+
+# Ignore any generated diagrams in root (keep documentation images in docs/images/)
+# Note: docs/images/ contains important documentation images that should be tracked
+
+# Ignore any API response dumps (keep fixtures)
+response*.json
+test_payload*.json
+test-*.json
+!tests/fixtures/*.json
