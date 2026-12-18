@@ -117,8 +117,8 @@ class WebSocketStack(Stack):
         # Grant DynamoDB permissions
         self.connections_table.grant_read_write_data(self.connection_manager)
 
-        # Note: WebSocket APIs don't support Lambda authorizers like REST APIs
-        # Token validation is handled inside the Connection Manager Lambda
+        # Token validation is handled inside the Connection Manager Lambda on the
+        # $connect route, and the streaming agent only serves connections it stored.
         # Pass user_pool_id to connection manager for token validation
         if user_pool:
             self.connection_manager.add_environment(
@@ -142,11 +142,15 @@ class WebSocketStack(Stack):
             role=lambda_role,
             environment={
                 "LOG_LEVEL": "INFO",
+                "CONNECTIONS_TABLE_NAME": self.connections_table.table_name,
             },
             tracing=lambda_.Tracing.ACTIVE,
             log_retention=logs.RetentionDays.ONE_WEEK,
             description="Streaming Pydantic AI agent",
         )
+
+        # The streaming agent checks that each connection passed $connect authentication
+        self.connections_table.grant_read_data(self.streaming_agent)
 
         # Create WebSocket API
         self.websocket_api = apigwv2.WebSocketApi(

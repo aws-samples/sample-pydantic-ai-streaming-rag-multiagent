@@ -115,3 +115,36 @@ def test_websocket_stack_has_outputs():
     assert "WebSocketApiId" in outputs
     assert "ConnectionsTableName" in outputs
     assert "StreamingAgentFunctionName" in outputs
+
+
+def test_streaming_agent_can_verify_connections():
+    """The streaming agent gets the connections table name and read access"""
+    app = cdk.App()
+    stack = WebSocketStack(app, "TestStack")
+    template = Template.from_stack(stack)
+
+    template.has_resource_properties(
+        "AWS::Lambda::Function",
+        {
+            "Timeout": 300,
+            "Environment": {
+                "Variables": Match.object_like({
+                    "CONNECTIONS_TABLE_NAME": Match.any_value()
+                })
+            },
+        },
+    )
+
+    template.has_resource_properties(
+        "AWS::IAM::Policy",
+        {
+            "PolicyDocument": {
+                "Statement": Match.array_with([
+                    Match.object_like({
+                        "Action": Match.array_with(["dynamodb:GetItem"]),
+                        "Effect": "Allow",
+                    })
+                ])
+            }
+        },
+    )
